@@ -1,0 +1,28 @@
+services:
+  db:
+    image: docker.io/library/postgres:15
+    container_name: postgres_absen_web
+    restart: always
+    environment:
+      POSTGRES_DB: absensi_web
+      POSTGRES_USER: dev_absen
+      POSTGRES_PASSWORD: password123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data_web:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin_absen_web
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@absen.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+
+volumes:
+  pg_data_web:

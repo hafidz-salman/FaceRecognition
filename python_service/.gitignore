@@ -1,0 +1,7 @@
+# Abaikan Virtual Environment (Berat!)
+venv/
+__pycache__/
+*.pyc
+
+# Abaikan File Rahasia (Password DB)
+.env
