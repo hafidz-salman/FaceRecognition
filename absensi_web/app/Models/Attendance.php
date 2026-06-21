@@ -30,4 +30,33 @@ class Attendance extends Model
     {
         return $this->belongsTo(Employee::class);
     }
+
+    // Hitung durasi kerja dalam menit
+    public function getWorkDurationInMinutesAttribute()
+    {
+        if (!$this->check_in || !$this->check_out) {
+            return null;
+        }
+        return $this->check_in->diffInMinutes($this->check_out);
+    }
+
+    // Format durasi kerja (X jam Y menit)
+    public function getWorkDurationFormattedAttribute()
+    {
+        if (!$this->check_in || !$this->check_out) {
+            return '-';
+        }
+        
+        $minutes = $this->work_duration_in_minutes;
+        $hours = floor($minutes / 60);
+        $mins = $minutes % 60;
+        
+        if ($hours > 0 && $mins > 0) {
+            return "{$hours} jam {$mins} menit";
+        } elseif ($hours > 0) {
+            return "{$hours} jam";
+        } else {
+            return "{$mins} menit";
+        }
+    }
 }

@@ -28,4 +28,10 @@ class Employee extends Model
     {
         return $this->hasMany(Attendance::class);
     }
+
+    // Relasi: Satu pegawai bisa punya satu user account
+    public function user()
+    {
+        return $this->hasOne(User::class);
+    }
 }
